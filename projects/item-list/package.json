@@ -1,0 +1,18 @@
+{
+  "name": "minimal-item-list",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "极简、低饱和的个人物品清单，作为周俊屹个人网站的站内作品集。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "vite": "^7.2.0"
+  }
+}
