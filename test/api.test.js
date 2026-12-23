@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import { createApp } from '../src/app.js';
 
@@ -81,4 +82,51 @@ test('未知 API 返回 JSON 404', async () => {
   const response = await fetch(`${baseUrl}/api/not-found`);
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: '接口不存在。' });
+});
+
+test('作品集数据会按浏览器标识保存和恢复', async () => {
+  const visitorId = randomUUID();
+  const headers = {
+    'content-type': 'application/json',
+    'x-visitor-id': visitorId,
+  };
+  const payload = {
+    data: {
+      items: [
+        {
+          id: 'item-1',
+          name: '降噪耳机',
+          category: '数码',
+          purchasedAt: '2026-09-01',
+          price: 499,
+          status: '常用',
+          notes: '通勤使用',
+        },
+      ],
+    },
+  };
+
+  const missingIdentity = await fetch(`${baseUrl}/api/portfolio/items`);
+  assert.equal(missingIdentity.status, 400);
+
+  const saved = await fetch(`${baseUrl}/api/portfolio/items`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  assert.equal(saved.status, 200);
+  assert.equal((await saved.json()).ok, true);
+
+  const restored = await fetch(`${baseUrl}/api/portfolio/items`, {
+    headers: { 'x-visitor-id': visitorId },
+  });
+  assert.equal(restored.status, 200);
+  const restoredBody = await restored.json();
+  assert.deepEqual(restoredBody.data, payload.data);
+  assert.match(restoredBody.updatedAt, /^\d{4}-\d{2}-\d{2}T/);
+
+  const otherVisitor = await fetch(`${baseUrl}/api/portfolio/items`, {
+    headers: { 'x-visitor-id': randomUUID() },
+  });
+  assert.deepEqual(await otherVisitor.json(), { data: null, updatedAt: null });
 });

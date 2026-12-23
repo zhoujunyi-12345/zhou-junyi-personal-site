@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { createHandler } from '../netlify/functions/api.mjs';
 
@@ -47,4 +48,37 @@ test('Netlify 函数：访问统计与留言流程', async () => {
   const listBody = await list.json();
   assert.equal(listBody.messages.length, 1);
   assert.equal(listBody.messages[0].content, '你好，网站很漂亮！');
+});
+
+test('Netlify 函数：作品集快照按浏览器隔离保存', async () => {
+  const handler = createHandler(createMemoryStore());
+  const visitorId = randomUUID();
+  const payload = {
+    data: {
+      items: [
+        { id: 'one', name: '台灯', category: '家居', status: '常用' },
+      ],
+    },
+  };
+
+  const saved = await handler(new Request('https://example.netlify.app/api/portfolio/items', {
+    method: 'PUT',
+    headers: {
+      'content-type': 'application/json',
+      'x-visitor-id': visitorId,
+    },
+    body: JSON.stringify(payload),
+  }));
+  assert.equal(saved.status, 200);
+  assert.equal((await saved.json()).ok, true);
+
+  const restored = await handler(new Request('https://example.netlify.app/api/portfolio/items', {
+    headers: { 'x-visitor-id': visitorId },
+  }));
+  assert.deepEqual((await restored.json()).data, payload.data);
+
+  const isolated = await handler(new Request('https://example.netlify.app/api/portfolio/items', {
+    headers: { 'x-visitor-id': randomUUID() },
+  }));
+  assert.equal((await isolated.json()).data, null);
 });
