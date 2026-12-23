@@ -2,6 +2,9 @@
 
 这是课程提交用的完整个人网站项目：保留原有动态视觉作品集，并接入可实际工作的 Node.js 后端、持久数据存储和公开留言墙。
 
+- 公开提交网址：<https://zhou-junyi-personal-site.netlify.app>
+- GitHub 仓库：<https://github.com/zhoujunyi-12345/zhou-junyi-personal-site>
+
 ## 在线功能
 
 - 原有 6 个章节的动态视觉、横向滚动、古筝音色、猫咪互动和声波效果
