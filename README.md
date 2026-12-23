@@ -9,6 +9,7 @@
 ## 在线功能
 
 - 原有 6 个章节的动态视觉、横向滚动、古筝音色、猫咪互动和声波效果
+- 站内可交互的个人作品集《我的衣柜》：衣物管理、穿搭、洗护、断舍离及本地/JSON 备份
 - 后端访问统计：展示累计访问次数与独立访客记录
 - 公开留言墙：访客填写称呼和留言，保存后立即显示
 - 前后端校验：长度限制、文本清理、蜜罐字段、请求频率限制
@@ -98,9 +99,13 @@ npm test
 ```text
 .
 ├── public/
-│   └── index.html        # 作品集页面、留言墙与前端交互
+│   ├── index.html        # 个人网站主页、留言墙与前端交互
+│   └── portfolio/
+│       └── index.html    # 站内可交互作品集《我的衣柜》
 ├── docs/
-│   └── index.html        # GitHub Pages 发布副本
+│   ├── index.html        # GitHub Pages 发布副本
+│   └── portfolio/
+│       └── index.html    # GitHub Pages 站内作品集
 ├── netlify/
 │   └── functions/
 │       └── api.mjs       # 线上 Netlify 函数与 Blobs 持久存储
