@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>周俊屹 · 个人网站 | 数字经济 · 武汉理工大学</title>
+<meta name="description" content="周俊屹的个人网站。武汉理工大学数字经济 2502 班。从无锡、天津到武汉，一条关于认真、严谨与成长的经线。" />
+<meta name="theme-color" content="#080A0D" />
+<meta property="og:title" content="周俊屹 · 个人网站" />
+<meta property="og:description" content="把认真，做成一种长期主义。无锡 → 天津 → 武汉。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C9F45B'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23080A0D'%3EZ%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============ fonts ============ */
+@font-face{
+  font-family:'Smiley Sans';
+  src:url('assets/fonts/smiley-sans-display.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Space Grotesk';
+  src:url('assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight:300 700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'JetBrains Mono';
+  src:url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight:100 800;font-style:normal;font-display:swap;
+}
+
+/* ============ base ============ */
+:root{
+  --bg:#080A0D;
+  --bg-2:#0C0F14;
+  --ink:#F2EEE6;
+  --ink-dim:#C9C4BA;
+  --muted:#8B9099;
+  --line:rgba(242,238,230,.13);
+  --line-soft:rgba(242,238,230,.07);
+  --lime:#C9F45B;
+  --red:#E8603C;
+  --display:'Smiley Sans','得意黑','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --sans:'Space Grotesk','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  --pad:clamp(22px,4.8vw,88px);
+  --scenes:6;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--bg);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(60% 70% at 78% 18%,rgba(201,244,91,.055),transparent 60%),
+    radial-gradient(50% 60% at 12% 82%,rgba(232,96,60,.045),transparent 60%),
+    linear-gradient(180deg,rgba(8,10,13,.35),rgba(8,10,13,.85));
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--lime);color:#080A0D}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase}
+
+/* ============ loader ============ */
+.loader{
+  position:fixed;inset:0;z-index:300;background:#07090B;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(22px,4.8vw,88px);
+  transition:transform 1s var(--ease),opacity .6s ease;
+}
+.loader.done{transform:translateY(-101%);opacity:.98}
+.loader-top,.loader-meta{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+.loader-name{
+  font-family:var(--display);font-size:clamp(4.4rem,15vw,14rem);
+  line-height:.82;letter-spacing:-.045em;color:var(--ink);
+}
+.loader-name span{color:var(--lime)}
+.loader-bar{height:1px;background:var(--line);margin-top:14px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:var(--lime)}
+
+/* ============ hud ============ */
+.hud{
+  position:fixed;z-index:60;left:var(--pad);right:var(--pad);top:0;height:clamp(54px,7vh,68px);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  pointer-events:none;
+}
+.hud b{font-weight:400;color:var(--ink)}
+.hud .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle;box-shadow:0 0 12px rgba(201,244,91,.7)}
+.hud-right{display:flex;align-items:center;gap:clamp(14px,2vw,30px);text-align:right}
+.hud-right .sep{width:1px;height:11px;background:var(--line)}
+.progress{position:fixed;z-index:61;left:0;top:0;height:2px;width:100%;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:var(--lime);box-shadow:0 0 18px rgba(201,244,91,.55)}
+
+/* ============ scene nav ============ */
+.scene-nav{
+  position:fixed;z-index:70;right:clamp(14px,2.2vw,30px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+}
+.scene-nav button{
+  display:flex;align-items:center;gap:12px;padding:7px 0;color:var(--muted);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  transition:color .35s ease;
+}
+.scene-nav .n{display:none}
+.scene-nav .t{
+  display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;
+  transform:translateX(6px);transition:max-width .5s var(--ease),opacity .4s ease,transform .5s var(--ease);
+}
+.scene-nav .bar{display:block;width:18px;height:1px;background:currentColor;opacity:.35;transition:width .5s var(--ease),opacity .35s,background .35s}
+.scene-nav button:hover .t,.scene-nav button:focus-visible .t{max-width:120px;opacity:1;transform:none}
+.scene-nav button.is-active{color:var(--lime)}
+.scene-nav button.is-active .bar{width:42px;opacity:1;background:var(--lime)}
+
+/* ============ layout ============ */
+#horizontal{position:relative;height:calc(var(--scenes) * 100vh);height:calc(var(--scenes) * 100svh);z-index:5}
+.viewport{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.track{display:flex;height:100%;width:calc(var(--scenes) * 100vw);will-change:transform}
+.scene{
+  position:relative;flex:0 0 100vw;width:100vw;height:100vh;height:100svh;
+  padding:clamp(80px,9vh,104px) var(--pad) clamp(44px,5.6vh,68px);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.scene-inner{position:relative;z-index:3;width:100%;flex:1;display:flex;flex-direction:column}
+.scene-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:clamp(18px,3vh,38px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--lime)}
+.scene-index{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.ghost{
+  position:absolute;right:-.04em;bottom:-.22em;z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--display);font-size:clamp(13rem,34vw,36rem);line-height:.68;color:transparent;
+  -webkit-text-stroke:1px rgba(242,238,230,.065);letter-spacing:-.06em;
+}
+.rule{height:1px;background:var(--line);width:100%}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.scene.in-view .reveal{opacity:1;transform:none}
+html.no-motion .reveal{opacity:1;transform:none;transition:none}
+
+/* ============ hero ============ */
+.hero{justify-content:space-between}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orbit{position:absolute;right:-14vw;top:50%;width:min(78vw,980px);transform:translateY(-50%);opacity:.62}
+.orbit .spin{transform-origin:400px 400px;animation:spin 90s linear infinite}
+.orbit .spin-rev{transform-origin:400px 400px;animation:spin 64s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-globe{position:absolute;right:6vw;top:50%;width:min(38vw,470px);transform:translateY(-50%);opacity:.9}
+.hero-grid{position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:calc(100vw / 6) 100%;
+  mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+}
+.hero-main{margin-top:auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(24px,4vw,70px);align-items:end}
+.hero-title{position:relative}
+.hero-kicker{display:flex;align-items:center;gap:14px;margin-bottom:clamp(22px,3.4vh,38px)}
+.hero-kicker .line{width:clamp(30px,5vw,78px);height:1px;background:var(--ink);opacity:.5}
+.hero-name{
+  font-family:var(--display);font-size:clamp(5.2rem,16.4vw,18rem);line-height:.8;letter-spacing:-.055em;
+  display:flex;align-items:flex-end;padding-top:.06em;padding-bottom:.04em;
+}
+.hero-name .ch{display:inline-block;transform:translateY(120%);opacity:0;transition:transform 1.15s var(--ease),opacity .8s ease}
+.loaded .hero-name .ch{transform:none;opacity:1}
+.hero-name .ch:nth-child(2){transition-delay:.08s}
+.hero-name .ch:nth-child(3){transition-delay:.16s}
+.hero-name .period{color:var(--lime);font-family:var(--sans);font-weight:500;font-size:.34em;transform:translateY(-.06em);margin-left:.06em}
+.hero-en{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-top:clamp(10px,1.6vh,20px);color:var(--ink-dim);font-family:var(--mono);font-size:clamp(9px,1vw,12px);letter-spacing:.52em;text-transform:uppercase}
+.hero-en .long{height:1px;flex:1;max-width:180px;background:var(--line)}
+.hero-tagline{margin-top:clamp(24px,4.4vh,56px);max-width:22ch;font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.7rem);line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.hero-tagline em{font-style:normal;color:var(--lime);position:relative;white-space:nowrap}
+.hero-tagline em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.34em;background:rgba(201,244,91,.16);z-index:-1}
+.hero-tagline .en{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-side{display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px);padding-bottom:6px}
+.hero-meta{border-top:1px solid var(--line)}
+.hero-meta div{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hero-meta dt{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.hero-meta dd{margin:0;font-size:13px;line-height:1.5;letter-spacing:.01em;color:var(--ink-dim)}
+.hero-meta dd b{color:var(--ink);font-weight:500}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:clamp(18px,3vh,34px);padding-top:14px;border-top:1px solid var(--line)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue .arrow{position:relative;display:block;width:52px;height:1px;background:var(--line);overflow:hidden}
+.scroll-cue .arrow::after{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:var(--lime);animation:slide 2.4s var(--ease) infinite}
+@keyframes slide{0%{left:-45%}55%,100%{left:105%}}
+.hero-vertical{position:absolute;right:clamp(42px,5.4vw,86px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);z-index:4}
+
+/* ============ portrait ============ */
+.portrait{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,5.6vw,96px);align-items:start;flex:1}
+.portrait-copy h2{font-family:var(--display);font-size:clamp(2.2rem,3.6vw,3.9rem);line-height:1.16;letter-spacing:-.03em;max-width:none}
+.portrait-copy h2 span{color:var(--lime)}
+.portrait-copy .lead{margin-top:clamp(20px,3.2vh,34px);max-width:38ch;font-size:clamp(.94rem,1.06vw,1.08rem);line-height:1.95;color:var(--ink-dim)}
+.portrait-copy .lead b{color:var(--ink);font-weight:500}
+.ledger{display:flex;flex-wrap:wrap;gap:clamp(22px,3.4vw,54px);margin-top:clamp(28px,5vh,52px);padding-top:22px;border-top:1px solid var(--line)}
+.ledger .item .num{font-family:var(--sans);font-size:clamp(1.7rem,2.6vw,2.7rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ledger .item .num small{font-size:.42em;color:var(--muted);letter-spacing:0}
+.ledger .item .lbl{margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.traits{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.trait{display:grid;grid-template-columns:44px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(18px,2.9vh,28px) 0;border-bottom:1px solid var(--line);position:relative}
+.trait::after{content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;background:var(--lime);transition:width .7s var(--ease)}
+.trait:hover::after{width:100%}
+.trait .no{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);padding-top:7px}
+.trait h3{display:flex;align-items:baseline;gap:12px;font-family:var(--display);font-size:clamp(1.28rem,1.75vw,1.75rem);letter-spacing:-.01em;line-height:1.2}
+.trait h3 span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.trait p{margin-top:8px;font-size:13px;line-height:1.8;color:var(--muted);max-width:30ch}
+.trait .mark{margin-left:auto;align-self:center;color:var(--lime);opacity:0;transform:translateX(-8px);transition:.5s var(--ease)}
+.trait:hover .mark{opacity:1;transform:none}
+.portrait-note{margin-top:clamp(20px,3vh,30px);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.portrait-note b{color:var(--ink);font-weight:400}
+
+/* ============ trajectory ============ */
+.traj-top{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,60px);align-items:end}
+.traj-top h2{font-family:var(--display);font-size:clamp(2.3rem,4.4vw,4.9rem);line-height:1.06;letter-spacing:-.035em}
+.traj-top h2 span{color:var(--lime)}
+.traj-top .sub{font-size:13.5px;line-height:1.9;color:var(--muted);max-width:36ch;justify-self:end;padding-bottom:8px}
+.traj-top .sub b{color:var(--ink-dim);font-weight:400}
+.route{position:relative;margin-top:clamp(26px,4.8vh,58px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,38px);align-content:start;min-height:0}
+.route::before{content:"";position:absolute;left:0;right:0;top:38px;height:1px;background:var(--line)}
+.route::after{content:"";position:absolute;left:0;top:38px;height:1px;width:0;background:var(--lime);box-shadow:0 0 16px rgba(201,244,91,.35);transition:width 1.8s var(--ease) .2s}
+.scene.in-view .route::after{width:100%}
+.stop{position:relative;padding-top:78px}
+.stop .dot{position:absolute;left:0;top:31px;width:13px;height:13px;border:1px solid var(--lime);border-radius:50%;background:var(--bg);display:grid;place-items:center;z-index:2}
+.stop .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);opacity:.4;transition:opacity .4s,transform .4s}
+.stop:hover .dot::after,.stop.is-now .dot::after{opacity:1;transform:scale(1.2);box-shadow:0 0 12px rgba(201,244,91,.8)}
+.stop .stem{position:absolute;left:6px;top:44px;width:1px;height:26px;background:linear-gradient(var(--lime),transparent);opacity:.5}
+.stop .city{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stop .city h3{font-family:var(--display);font-size:clamp(1.5rem,2.5vw,2.7rem);line-height:1;letter-spacing:-.02em}
+.stop .city .en{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stop .city .now{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:#080A0D;background:var(--lime);padding:3px 7px;border-radius:2px;line-height:1}
+.stop .school{margin-top:14px;font-size:14px;color:var(--ink-dim)}
+.stop .stage{margin-top:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stop .coord{margin-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(139,144,153,.65)}
+.traj-quote{margin:auto 0;display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);font-family:var(--display);font-size:clamp(1.15rem,1.9vw,1.9rem);line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.traj-quote::before{content:"";flex:none;width:clamp(24px,3.4vw,56px);height:1px;background:var(--lime);opacity:.55}
+.traj-quote span{color:var(--ink-dim)}
+.traj-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,4vw,60px);margin-top:clamp(16px,2.6vh,30px);padding-top:clamp(18px,2.8vh,30px);border-top:1px solid var(--line)}
+.scores{display:flex;gap:clamp(30px,6vw,92px)}
+.score .score-num{font-family:var(--sans);font-weight:500;font-size:clamp(2.7rem,5.2vw,6.2rem);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.score .score-num i{font-style:normal;color:var(--lime)}
+.score .score-lbl{margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.traj-note{max-width:34ch;font-size:12.5px;line-height:1.85;color:var(--muted);text-align:right}
+.traj-note b{color:var(--ink-dim);font-weight:400}
+
+/* ============ craft ============ */
+.craft-wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.craft-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.craft-head h2{font-family:var(--display);font-size:clamp(2.2rem,4.2vw,4.6rem);line-height:1.06;letter-spacing:-.035em;max-width:16ch}
+.craft-head h2 span{color:var(--lime)}
+.sound-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:.3s}
+.sound-btn:hover{border-color:var(--lime);color:var(--lime)}
+.sound-btn .led{width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(201,244,91,.8)}
+.sound-btn.off .led{background:var(--muted);box-shadow:none}
+.craft-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(16px,2.6vh,32px);flex:1;min-height:0}
+.craft{display:flex;flex-direction:column;position:relative;padding:clamp(12px,2vh,22px) clamp(20px,3.4vw,52px);border-top:1px solid var(--line)}
+.craft:first-child{padding-left:0}
+.craft:last-child{border-left:1px solid var(--line)}
+.craft-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.craft-title{display:flex;align-items:baseline;gap:12px}
+.craft-title h3{font-family:var(--display);font-size:clamp(1.5rem,2.2vw,2.2rem);line-height:1;letter-spacing:-.02em}
+.craft-title .en{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.craft-tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:2px}
+.grade{display:flex;align-items:flex-end;gap:14px;margin-top:clamp(10px,1.8vh,20px)}
+.grade-num{font-family:var(--sans);font-weight:500;font-size:clamp(3.4rem,5.8vw,7rem);line-height:.78;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.grade-num em{font-style:normal;color:var(--lime)}
+.grade-lbl{padding-bottom:9px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+.craft-copy{margin-top:clamp(8px,1.4vh,16px);max-width:34ch;font-size:13px;line-height:1.85;color:var(--muted)}
+.craft-copy b{color:var(--ink-dim);font-weight:400}
+
+/* guzheng */
+.strings{position:relative;margin-top:auto;padding-top:clamp(12px,2.4vh,24px);display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px)}
+.string{position:relative;height:11px;display:flex;align-items:center;cursor:pointer;touch-action:manipulation}
+.string .wire{position:relative;flex:1;height:1px;background:linear-gradient(90deg,rgba(242,238,230,.2),rgba(242,238,230,.62),rgba(242,238,230,.2));transform-origin:left center;transition:background .25s,box-shadow .25s}
+.string .bridge{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:9px solid rgba(201,244,91,.55);margin-right:10px;flex:none;transition:.3s}
+.string .note{width:24px;flex:none;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:rgba(139,144,153,.55);text-align:right;margin-right:12px}
+.string:hover .wire,.string.plucked .wire{background:var(--lime);box-shadow:0 0 10px rgba(201,244,91,.55)}
+.string:hover .bridge,.string.plucked .bridge{border-bottom-color:var(--lime)}
+.string.plucked .wire{animation:twang .5s ease-out}
+@keyframes twang{0%{transform:scaleY(1)}22%{transform:scaleY(7)}48%{transform:scaleY(.6)}72%{transform:scaleY(2.2)}100%{transform:scaleY(1)}}
+.string .pulse{position:absolute;right:0;top:50%;width:34px;height:34px;border:1px solid var(--lime);border-radius:50%;transform:translate(50%,-50%) scale(.2);opacity:0;pointer-events:none}
+.string.plucked .pulse{animation:pulse .7s ease-out}
+@keyframes pulse{0%{opacity:.7;transform:translate(50%,-50%) scale(.2)}100%{opacity:0;transform:translate(50%,-50%) scale(1.7)}}
+.hint{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hint span{color:rgba(139,144,153,.5)}
+
+/* dance */
+.dance-stage{position:relative;margin-top:auto;height:clamp(170px,30vh,300px);display:flex;align-items:center;justify-content:center}
+.dance-ring{width:clamp(170px,22vw,268px);height:clamp(170px,22vw,268px)}
+.dance-ring .rot{transform-origin:150px 150px;animation:spin 38s linear infinite}
+.dance-ring .rot-rev{transform-origin:150px 150px;animation:spin 26s linear infinite reverse}
+.dance-ring .ribbon{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 7s var(--ease) infinite alternate}
+@keyframes draw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.dance-caption{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(139,144,153,.6)}
+.craft-quote{grid-column:1/-1;margin-top:clamp(8px,1.4vh,16px);padding-top:clamp(10px,1.6vh,16px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.craft-quote p{font-family:var(--display);font-size:clamp(1rem,1.35vw,1.35rem);line-height:1.5;color:var(--ink-dim)}
+.craft-quote p b{color:var(--lime);font-weight:400}
+.craft-quote span{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* ============ life ============ */
+.life-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.life-head h2{font-family:var(--display);font-size:clamp(2.1rem,4vw,4.4rem);line-height:1.08;letter-spacing:-.035em;max-width:17ch}
+.life-head h2 span{color:var(--lime)}
+.life-head .sub{max-width:32ch;font-size:12.5px;line-height:1.85;color:var(--muted);text-align:right}
+.life-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(20px,3vw,44px);margin-top:clamp(22px,4vh,46px);flex:1;min-height:0}
+.life-card{position:relative;border:1px solid var(--line);border-radius:3px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.018),transparent 55%)}
+.life-card::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(201,244,91,.05),transparent 65%);opacity:0;transition:opacity .6s}
+.life-card:hover::before{opacity:1}
+.life-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.life-top h3{font-family:var(--display);font-size:clamp(1.35rem,1.9vw,1.9rem);letter-spacing:-.01em;line-height:1}
+.life-top h3 span{margin-left:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.life-top .idx{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.life-visual{position:relative;z-index:2;flex:1;min-height:clamp(150px,26vh,270px);display:flex;align-items:center;justify-content:center;margin:clamp(8px,1.6vh,16px) 0}
+.life-copy{position:relative;z-index:2;font-size:12.5px;line-height:1.85;color:var(--muted);max-width:32ch}
+.life-copy b{color:var(--ink-dim);font-weight:400}
+.life-hint{position:relative;z-index:2;margin-top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:rgba(139,144,153,.55)}
+.cat-stage{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.cat{width:min(94%,356px);height:auto;overflow:visible;cursor:pointer}
+.cat .pupil{transition:transform .18s ease-out}
+.cat .tail{transform-origin:284px 352px;animation:tail 4.2s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.cat .blink{animation:blink 5.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.12)}}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;font-size:15px;color:var(--lime);opacity:0;animation:heart 1.5s var(--ease) forwards}
+@keyframes heart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-92px) scale(1.15) rotate(var(--r,8deg))}}
+.purr{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--lime);opacity:0}
+.purr.show{animation:purr 1.1s ease forwards}
+@keyframes purr{0%{opacity:0;transform:translate(-50%,8px)}20%,70%{opacity:.9;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+
+/* waveform */
+.wave-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.5vw,6px);padding:0 clamp(4px,1.2vw,18px)}
+.wave-bar{flex:1;max-width:9px;height:56%;border-radius:99px;background:linear-gradient(180deg,var(--lime),rgba(201,244,91,.22));transform-origin:center;transition:background .3s;will-change:transform}
+.wave-bar:nth-child(3n){background:linear-gradient(180deg,var(--ink),rgba(242,238,230,.14))}
+.wave-meta{position:absolute;left:clamp(18px,2.6vw,30px);right:clamp(18px,2.6vw,30px);bottom:clamp(18px,2.6vw,30px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(139,144,153,.55);pointer-events:none}
+.life-quote{grid-column:1/-1;margin-top:clamp(12px,2vh,20px);display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:clamp(10px,1.6vh,16px)}
+.life-quote p{font-family:var(--display);font-size:clamp(.98rem,1.3vw,1.3rem);color:var(--ink-dim)}
+.life-quote p b{color:var(--lime);font-weight:400}
+.life-quote span{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* ============ coda ============ */
+.coda{justify-content:space-between}
+.coda-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(30px,5vw,80px);align-items:center;flex:1}
+.coda-title{font-family:var(--display);font-size:clamp(3rem,6.6vw,8rem);line-height:1.02;letter-spacing:-.045em}
+.coda-title span{color:var(--lime)}
+.coda-en{margin-top:clamp(16px,2.6vh,28px);font-family:var(--mono);font-size:clamp(9px,1vw,11px);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.coda-en b{color:var(--ink);font-weight:400}
+.guestbook{
+  border:1px solid var(--line);padding:clamp(18px,2.2vw,26px);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;max-height:min(61vh,570px);
+  background:linear-gradient(145deg,rgba(12,15,20,.92),rgba(8,10,13,.74));
+  box-shadow:0 24px 80px rgba(0,0,0,.22);
+}
+.guestbook::after{content:"";position:absolute;right:-46px;top:-46px;width:148px;height:148px;border-radius:50%;background:radial-gradient(circle,rgba(201,244,91,.15),transparent 68%);pointer-events:none}
+.gb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.gb-kicker{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.gb-head h3{margin-top:5px;font-family:var(--display);font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.1;font-weight:400;letter-spacing:-.025em}
+.gb-stats{display:flex;gap:14px;align-items:flex-start}
+.gb-stat{min-width:46px;text-align:right}
+.gb-stat strong{display:block;font-family:var(--display);font-size:clamp(1.15rem,1.7vw,1.55rem);font-weight:400;line-height:1;color:var(--lime)}
+.gb-stat span{display:block;margin-top:4px;font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.guestbook-form{display:grid;gap:7px;margin-top:14px;position:relative;z-index:1}
+.gb-input{
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:2px;background:rgba(8,10,13,.6);
+  padding:9px 11px;color:var(--ink);font:11.5px/1.55 var(--sans);outline:none;transition:border-color .25s,background .25s;
+}
+.gb-input::placeholder{color:rgba(139,144,153,.62)}
+.gb-input:focus{border-color:rgba(201,244,91,.72);background:rgba(8,10,13,.9)}
+textarea.gb-input{min-height:56px;max-height:96px;resize:vertical}
+.gb-form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gb-status{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--muted);min-height:1em}
+.gb-status.is-error{color:var(--red)}
+.gb-status.is-ok{color:var(--lime)}
+.gb-submit{
+  display:inline-flex;align-items:center;gap:8px;margin-left:auto;border:1px solid var(--lime);border-radius:999px;
+  padding:7px 13px;background:var(--lime);color:#080A0D;font-family:var(--mono);font-size:8px;letter-spacing:.14em;
+  text-transform:uppercase;transition:.3s var(--ease);
+}
+.gb-submit:hover{background:transparent;color:var(--lime);transform:translateY(-1px)}
+.gb-submit:disabled{opacity:.45;cursor:wait;transform:none}
+.gb-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gb-list{
+  display:flex;flex-direction:column;gap:0;margin-top:12px;padding-top:2px;border-top:1px solid var(--line-soft);
+  overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,244,91,.25) transparent;position:relative;z-index:1;
+}
+.gb-message{padding:10px 2px;border-bottom:1px solid var(--line-soft);animation:gbIn .45s var(--ease) both}
+.gb-message:last-child{border-bottom:0}
+@keyframes gbIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.gb-message-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:3px}
+.gb-message-name{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;color:var(--ink)}
+.gb-message-time{font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.gb-message-text{font-size:11.5px;line-height:1.65;color:var(--ink-dim);white-space:pre-wrap;overflow-wrap:anywhere}
+.gb-empty{margin:auto;padding:18px 0 8px;text-align:center;font-family:var(--mono);font-size:8px;line-height:1.7;letter-spacing:.12em;color:var(--muted)}
+.coda-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,2.4vh,24px)}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);transition:.35s var(--ease)}
+.pill:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.pill.fill{background:var(--lime);border-color:var(--lime);color:#080A0D}
+.pill.fill:hover{background:transparent;color:var(--lime)}
+.coda-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:14px;margin-top:clamp(18px,3vh,30px);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.coda-foot b{color:var(--ink-dim);font-weight:400}
+
+/* ============ cursor ============ */
+.cursor,.cursor-dot{position:fixed;z-index:250;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cursor{width:34px;height:34px;border:1px solid rgba(201,244,91,.55);transform:translate(-50%,-50%) scale(1);transition:width .3s,height .3s,border-color .3s,background .3s,opacity .3s}
+.cursor-dot{width:4px;height:4px;background:var(--lime);transform:translate(-50%,-50%)}
+html.has-cursor .cursor,html.has-cursor .cursor-dot{opacity:1}
+html.has-cursor,html.has-cursor a,html.has-cursor button,html.has-cursor .string,html.has-cursor .cat{cursor:none}
+html.has-cursor .cursor.hover{width:62px;height:62px;background:rgba(201,244,91,.08);border-color:var(--lime)}
+html.has-cursor .cursor.hover::after{content:attr(data-label);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);white-space:nowrap}
+
+/* ============ simple / mobile ============ */
+html.is-simple #horizontal{height:auto}
+html.is-simple .viewport{position:static;height:auto;overflow:visible}
+html.is-simple .track{display:block;width:auto;height:auto;transform:none!important}
+html.is-simple .scene{width:100%;height:auto;min-height:100svh;padding-top:clamp(88px,12vh,120px);padding-bottom:clamp(74px,11vh,112px)}
+html.is-simple .scene-nav{display:none}
+html.is-simple .scene-index{display:none}
+html.is-simple .scene-head{justify-content:flex-start}
+html.is-simple .eyebrow{white-space:nowrap;font-size:9px;letter-spacing:.16em}
+html.is-simple .hero-main{grid-template-columns:1fr;align-items:start}
+html.is-simple .hero-side{margin-top:26px}
+html.is-simple .hero-vertical{display:none}
+html.is-simple .hero-foot{flex-direction:column;align-items:flex-start;gap:16px}
+html.is-simple .portrait{grid-template-columns:1fr}
+html.is-simple .traj-top{grid-template-columns:1fr}
+html.is-simple .traj-top .sub{justify-self:start;padding-bottom:0}
+html.is-simple .route{grid-template-columns:1fr;gap:0;margin-top:26px}
+html.is-simple .route::before{left:6px;top:0;bottom:0;right:auto;width:1px;height:auto}
+html.is-simple .route::after{display:none}
+html.is-simple .stop{padding:0 0 26px 30px;}
+html.is-simple .stop .dot{top:2px;left:0}
+html.is-simple .stop .stem{display:none}
+html.is-simple .traj-quote{margin:22px 0 0;font-size:1.05rem}
+html.is-simple .traj-bottom{flex-direction:column;align-items:flex-start}
+html.is-simple .traj-note{text-align:left}
+html.is-simple .craft-head{flex-direction:column;align-items:flex-start;gap:14px}
+html.is-simple .craft-grid{grid-template-columns:1fr}
+html.is-simple .craft{padding:26px 0}
+html.is-simple .craft:last-child{border-left:0;border-top:1px solid var(--line)}
+html.is-simple .craft-quote{flex-direction:column;gap:6px}
+html.is-simple .life-head{flex-direction:column;align-items:flex-start;gap:12px}
+html.is-simple .life-head .sub{text-align:left}
+html.is-simple .life-grid{grid-template-columns:1fr}
+html.is-simple .life-card{min-height:auto;padding:20px}
+html.is-simple .life-visual{min-height:190px}
+html.is-simple .life-quote{flex-direction:column;gap:6px}
+html.is-simple .coda-main{grid-template-columns:1fr;align-items:start}
+html.is-simple .guestbook{max-height:none;margin-top:6px}
+html.is-simple .gb-list{max-height:340px}
+html.is-simple .coda-foot{flex-direction:column;align-items:flex-start;gap:8px}
+html.is-simple .ghost{font-size:clamp(9rem,30vw,16rem)}
+html.is-simple .hud-right .coords,html.is-simple .hud .sub,html.is-simple .hud .cst{display:none}
+html.is-simple .hud{font-size:9px;letter-spacing:.12em}
+html.is-simple .hud>div{white-space:nowrap}
+html.is-simple .ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}
+html.is-simple .ledger .item .lbl{font-size:7.5px;letter-spacing:.08em;line-height:1.5}
+html.is-simple .scroll-cue{gap:9px}
+html.is-simple .scroll-cue .en{display:none}
+html.is-simple .scroll-cue .zh::before{content:none}
+html.is-simple .scroll-cue .zh{font-size:8.5px;white-space:nowrap}
+@media (max-width:600px){
+  .hero-name{font-size:clamp(4.8rem,21vw,8rem)}
+  .hero-tagline{font-size:clamp(1.3rem,6.2vw,1.8rem)}
+  .hero-meta div{grid-template-columns:64px 1fr}
+  .portrait-copy h2{font-size:clamp(1.95rem,7.2vw,2.8rem)}
+  .traj-top h2{font-size:clamp(2rem,8vw,3rem)}
+  .craft-head h2{font-size:clamp(1.9rem,7.8vw,2.8rem)}
+  .life-head h2{font-size:clamp(1.85rem,7.2vw,2.6rem)}
+  .coda-title{font-size:clamp(2.4rem,10.5vw,3.6rem)}
+  .guestbook{padding:18px}
+  .gb-head{gap:10px}
+  .gb-stats{gap:10px}
+  .scores{gap:28px}
+  .score .score-num{font-size:clamp(2.4rem,10vw,3.4rem)}
+  .scene{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+.scroll-cue .zh{white-space:nowrap}
+.scroll-cue .zh::before{content:"向右，"}
+@media (max-width:1600px){.hero-vertical{display:none}}
+/* viewport height safety */
+@supports not (height:100svh){#horizontal{height:calc(var(--scenes) * 100vh)}.viewport,.scene{height:100vh}}
+</style>
+</head>
+<body>
+
+<!-- loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top"><span>ZHOU JUNYI — PERSONAL FILE</span><span>WUHAN · CN</span></div>
+  <div>
+    <div class="loader-name">周俊屹<span>.</span></div>
+    <div class="loader-meta"><span>LOADING THE LINE / 正在展开</span><span id="loadPct">00</span></div>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+  </div>
+</div>
+
+<!-- hud -->
+<div class="hud" aria-hidden="true">
+  <div><span class="dot"></span><b>ZHOU JUNYI</b><span class="sub"> / PERSONAL DOSSIER</span></div>
+  <div class="hud-right">
+    <span class="coords">30.49°N 114.34°E</span>
+    <span class="sep"></span>
+    <span><b id="clock">21:48:00</b><span class="cst"> CST</span></span>
+  </div>
+</div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- side nav -->
+<nav class="scene-nav" id="sceneNav" aria-label="章节导航">
+  <button data-target="0" class="is-active" aria-label="序章"><span class="t">序 / OVERTURE</span><span class="bar"></span></button>
+  <button data-target="1" aria-label="自画像"><span class="t">自画像 / PORTRAIT</span><span class="bar"></span></button>
+  <button data-target="2" aria-label="轨迹"><span class="t">轨迹 / TRAJECTORY</span><span class="bar"></span></button>
+  <button data-target="3" aria-label="修炼"><span class="t">修炼 / CRAFT</span><span class="bar"></span></button>
+  <button data-target="4" aria-label="日常"><span class="t">日常 / OFF DUTY</span><span class="bar"></span></button>
+  <button data-target="5" aria-label="尾声"><span class="t">尾声 / CODA</span><span class="bar"></span></button>
+</nav>
+
+<main id="horizontal">
+  <div class="viewport">
+    <div class="track" id="track">
+
+      <!-- ===== 00 hero ===== -->
+      <section class="scene hero" data-scene="0" aria-label="序章">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <svg class="orbit" viewBox="0 0 800 800" fill="none">
+            <g class="spin" stroke="rgba(242,238,230,.17)">
+              <circle cx="400" cy="400" r="330" stroke-dasharray="1 7"/>
+              <circle cx="400" cy="400" r="262" stroke-dasharray="1 11"/>
+              <circle cx="400" cy="400" r="194" stroke-dasharray="1 15"/>
+            </g>
+            <g class="spin-rev" stroke="rgba(201,244,91,.42)">
+              <circle cx="400" cy="400" r="296" stroke-dasharray="70 460"/>
+              <circle cx="400" cy="400" r="228" stroke-dasharray="1 18"/>
+              <path d="M400 104 L400 696 M104 400 L696 400" stroke="rgba(242,238,230,.08)"/>
+            </g>
+            <g fill="rgba(201,244,91,.8)">
+              <circle cx="400" cy="104" r="2.5"/><circle cx="696" cy="400" r="2.5"/><circle cx="400" cy="696" r="2.5"/>
+            </g>
+          </svg>
+          <svg class="hero-globe" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <g stroke="rgba(242,238,230,.09)">
+              <ellipse cx="200" cy="200" rx="150" ry="150"/>
+              <ellipse cx="200" cy="200" rx="150" ry="52"/>
+              <ellipse cx="200" cy="200" rx="150" ry="100"/>
+              <ellipse cx="200" cy="200" rx="52" ry="150"/>
+              <ellipse cx="200" cy="200" rx="100" ry="150"/>
+              <path d="M50 200 H350 M200 50 V350"/>
+            </g>
+            <path d="M96 268 C132 236 156 244 190 214 C220 188 236 198 268 170 C288 152 304 148 318 128" stroke="rgba(201,244,91,.65)" stroke-width="1.2" stroke-dasharray="4 6"/>
+            <circle cx="96" cy="268" r="4" fill="#C9F45B"/>
+            <circle cx="318" cy="128" r="4" fill="#E8603C"/>
+            <text x="86" y="292" fill="rgba(242,238,230,.5)" font-family="monospace" font-size="8" letter-spacing="2">WUXI</text>
+            <text x="306" y="120" fill="rgba(242,238,230,.5)" font-family="monospace" font-size="8" letter-spacing="2">WUHAN</text>
+          </svg>
+        </div>
+
+        <div class="scene-inner">
+          <div class="hero-main">
+            <div>
+              <div class="hero-kicker reveal" style="--d:0">
+                <span class="line"></span>
+                <span class="mono">PERSONAL DOSSIER · 2026</span>
+              </div>
+              <div class="hero-title">
+                <h1 class="hero-name" aria-label="周俊屹">
+                  <span class="ch">周</span><span class="ch">俊</span><span class="ch">屹</span><span class="period">.</span>
+                </h1>
+                <div class="hero-en reveal" style="--d:2">
+                  <span>ZHOU JUNYI</span><span class="long"></span><span>WUHAN · CHINA</span>
+                </div>
+                <div class="hero-tagline reveal" style="--d:3">
+                  把<em>认真</em>，做成<br>一种长期主义。
+                  <span class="en">Seriousness, practiced for the long run.</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-side">
+              <dl class="hero-meta reveal" style="--d:4">
+                <div><dt>School</dt><dd><b>武汉理工大学</b><br>Wuhan University of Technology</dd></div>
+                <div><dt>Major</dt><dd><b>数字经济 2502 班</b><br>Digital Economy · Class 2502</dd></div>
+                <div><dt>Route</dt><dd>无锡 → 天津 → 武汉<br><span style="color:var(--muted)">Three cities, one direction.</span></dd></div>
+                <div><dt>Traits</dt><dd>踏实 · 严谨 · 负责<br><span style="color:var(--muted)">Grounded · Rigorous · Accountable.</span></dd></div>
+              </dl>
+            </aside>
+          </div>
+
+          <div class="hero-foot reveal" style="--d:5">
+            <div class="scroll-cue"><span class="en">Scroll to follow the line</span><span class="arrow"></span><span class="zh">沿着成长的经线</span></div>
+            <div class="mono" style="color:rgba(139,144,153,.6)">01 — 06</div>
+          </div>
+        </div>
+        <div class="hero-vertical" aria-hidden="true">A LINE FROM TAIHU TO THE YANGTZE · 2026</div>
+      </section>
+
+      <!-- ===== 01 portrait ===== -->
+      <section class="scene" data-scene="1" aria-label="自画像">
+        <span class="ghost" aria-hidden="true">01</span>
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="eyebrow reveal">01 — Portrait / 自画像</div>
+            <div class="scene-index reveal" style="--d:1">WHO I AM</div>
+          </div>
+
+          <div class="portrait">
+            <div class="portrait-copy">
+              <h2 class="reveal" style="--d:1">不以奖项定义自己，<br>用<span>做事的方式</span>被记住。</h2>
+              <p class="lead reveal" style="--d:2">
+                我是周俊屹，武汉理工大学数字经济 2502 班的学生。从无锡到天津，再到武汉，换过城市，也换过节奏；没变的是三件事——<b>踏实、严谨、负责</b>。
+              </p>
+              <p class="lead reveal" style="--d:3;margin-top:14px">
+                比起把过去的奖状铺满一面墙，我更愿意让你看见：我如何对待一件小事，如何把答应的事做完，如何在陌生的环境里重新站稳。
+              </p>
+              <div class="ledger reveal" style="--d:4">
+                <div class="item"><div class="num">03<small> 城</small></div><div class="lbl">Cities / 坐标</div></div>
+                <div class="item"><div class="num">02<small> 级</small></div><div class="lbl">Arts / 艺术等级</div></div>
+                <div class="item"><div class="num">01<small> 专业</small></div><div class="lbl">Major / 数字经济</div></div>
+                <div class="item"><div class="num">∞</div><div class="lbl">Still learning</div></div>
+              </div>
+            </div>
+
+            <div class="traits">
+              <div class="trait reveal" style="--d:2">
+                <div class="no">01</div>
+                <div>
+                  <h3>踏实 <span>Grounded</span></h3>
+                  <p>不急着证明什么，先把眼前的事做对。慢一点没关系，方向要对。</p>
+                </div>
+                <span class="mark" aria-hidden="true">↗</span>
+              </div>
+              <div class="trait reveal" style="--d:3">
+                <div class="no">02</div>
+                <div>
+                  <h3>严谨 <span>Rigorous</span></h3>
+                  <p>细节不是负担，是让结果可信的原因。每一个数字，都值得被核对。</p>
+                </div>
+                <span class="mark" aria-hidden="true">↗</span>
+              </div>
+              <div class="trait reveal" style="--d:4">
+                <div class="no">03</div>
+                <div>
+                  <h3>负责 <span>Accountable</span></h3>
+                  <p>答应的事，会跟到最后一公里。不把“差不多”留给别人。</p>
+                </div>
+                <span class="mark" aria-hidden="true">↗</span>
+              </div>
+              <p class="portrait-note reveal" style="--d:5">— <b>“认真”不是人设，是我和世界相处的方式。</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 02 trajectory ===== -->
+      <section class="scene" data-scene="2" aria-label="轨迹">
+        <span class="ghost" aria-hidden="true">02</span>
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="eyebrow reveal">02 — Trajectory / 轨迹</div>
+            <div class="scene-index reveal" style="--d:1">FOUR STOPS · ONE LINE</div>
+          </div>
+
+          <div class="traj-top">
+            <h2 class="reveal" style="--d:1">四次抵达，<br>一条<span>向前的经线</span>。</h2>
+            <p class="sub reveal" style="--d:2">从太湖到海河，再到长江。<b>每一次转场，都是一次重新开始。</b>分数只记录那一次的结果，真正留下来的，是在陌生环境里重新站稳的能力。</p>
+          </div>
+
+          <div class="route">
+            <article class="stop reveal" style="--d:2">
+              <span class="dot"></span><span class="stem"></span>
+              <div class="city"><h3>无锡</h3><span class="en">Wuxi</span></div>
+              <p class="school">积余实验学校</p>
+              <p class="stage">小学 · 初中 / Nine years</p>
+              <p class="coord">30.5°N 120.3°E · TAIHU</p>
+            </article>
+            <article class="stop reveal" style="--d:3">
+              <span class="dot"></span><span class="stem"></span>
+              <div class="city"><h3>无锡</h3><span class="en">Wuxi</span></div>
+              <p class="school">辅仁高级中学</p>
+              <p class="stage">中考 684.5 · 高中 / Fresh start</p>
+              <p class="coord">31.5°N 120.3°E · LIANGXI</p>
+            </article>
+            <article class="stop reveal" style="--d:4">
+              <span class="dot"></span><span class="stem"></span>
+              <div class="city"><h3>天津</h3><span class="en">Tianjin</span></div>
+              <p class="school">西青为明学校</p>
+              <p class="stage">转学 · 高中 / A new rhythm</p>
+              <p class="coord">39.1°N 117.2°E · HAIHE</p>
+            </article>
+            <article class="stop is-now reveal" style="--d:5">
+              <span class="dot"></span><span class="stem"></span>
+              <div class="city"><h3>武汉</h3><span class="en">Wuhan</span><span class="now">NOW</span></div>
+              <p class="school">武汉理工大学</p>
+              <p class="stage">数字经济 2502 班 / Digital Economy</p>
+              <p class="coord">30.49°N 114.34°E · YANGTZE</p>
+            </article>
+          </div>
+
+          <p class="traj-quote reveal" style="--d:6">换过三座城市，只学会一件事：<span>先站稳，再向前。</span></p>
+
+          <div class="traj-bottom">
+            <div class="scores">
+              <div class="score reveal" style="--d:3">
+                <div class="score-num"><span data-count="684.5" data-dec="1">0</span></div>
+                <div class="score-lbl">中考 / Zhongkao</div>
+              </div>
+              <div class="score reveal" style="--d:4">
+                <div class="score-num"><span data-count="629" data-dec="0">0</span></div>
+                <div class="score-lbl">高考 / Gaokao</div>
+              </div>
+            </div>
+            <p class="traj-note reveal" style="--d:6">两次考试，四次抵达。<b>我不太喜欢回头数奖状，更在意下一段路怎么走。</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 03 craft ===== -->
+      <section class="scene" data-scene="3" aria-label="修炼">
+        <span class="ghost" aria-hidden="true">03</span>
+        <div class="scene-inner craft-wrap">
+          <div class="scene-head">
+            <div class="eyebrow reveal">03 — Craft / 修炼</div>
+            <div class="scene-index reveal" style="--d:1">TWO PRACTICES</div>
+          </div>
+
+          <div class="craft-head">
+            <h2 class="reveal" style="--d:1">两件让时间<br><span>变慢的事</span>。</h2>
+            <button class="sound-btn reveal" id="soundBtn" style="--d:2" aria-pressed="true"><span class="led"></span><span id="soundTxt">Sound on</span></button>
+          </div>
+
+          <div class="craft-grid">
+            <article class="craft reveal" style="--d:2">
+              <div class="craft-top">
+                <div class="craft-title"><h3>古筝</h3><span class="en">Guzheng</span></div>
+                <span class="craft-tag">十级</span>
+              </div>
+              <div class="grade"><span class="grade-num" data-count="10" data-dec="0">0</span><span class="grade-lbl">十级<br>Grade 10</span></div>
+              <p class="craft-copy"><b>十级不是终点，</b>是把一件事重复到成为直觉的证据。练琴教会我：好听的结果，往往来自不好看的重复。</p>
+              <div class="strings" id="strings" aria-label="可轻触拨动的古筝弦"></div>
+              <p class="hint">轻触琴弦，听一声。 <span>/ Pluck a string</span></p>
+            </article>
+
+            <article class="craft reveal" style="--d:3">
+              <div class="craft-top">
+                <div class="craft-title"><h3>舞蹈</h3><span class="en">Dance</span></div>
+                <span class="craft-tag">九级</span>
+              </div>
+              <div class="grade"><span class="grade-num" data-count="9" data-dec="0">0</span><span class="grade-lbl">九级<br>Grade 9</span></div>
+              <p class="craft-copy"><b>九级教会我控制身体，</b>也教会我听见节奏。所有看起来轻盈的东西，背后都是长时间的笨拙。</p>
+              <div class="dance-stage" aria-hidden="true">
+                <svg class="dance-ring" viewBox="0 0 300 300" fill="none">
+                  <g class="rot" stroke="rgba(242,238,230,.14)">
+                    <circle cx="150" cy="150" r="132" stroke-dasharray="2 9"/>
+                    <circle cx="150" cy="150" r="108"/>
+                  </g>
+                  <g class="rot-rev" stroke="rgba(201,244,91,.45)">
+                    <circle cx="150" cy="150" r="120" stroke-dasharray="54 430"/>
+                    <path d="M150 42V60 M150 240V258 M42 150H60 M240 150H258" stroke-width="2"/>
+                  </g>
+                  <path class="ribbon" d="M84 214C114 176 100 144 136 128C172 112 186 158 214 128C232 108 228 84 214 74" stroke="#C9F45B" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M78 226C112 194 104 158 140 142C176 126 192 170 220 142" stroke="rgba(232,96,60,.55)" stroke-width="1" stroke-dasharray="3 5"/>
+                  <circle cx="84" cy="214" r="3" fill="#C9F45B"/><circle cx="214" cy="74" r="3" fill="#E8603C"/>
+                  <text x="150" y="160" text-anchor="middle" fill="rgba(242,238,230,.75)" font-family="monospace" font-size="9" letter-spacing="4">BODY / RHYTHM</text>
+                </svg>
+                <div class="dance-caption"><span>Control · Balance</span><span>09 / Level</span></div>
+              </div>
+              <p class="hint">身体记住的东西，不会轻易忘记。 <span>/ Muscle memory</span></p>
+            </article>
+
+            <div class="craft-quote reveal" style="--d:4">
+              <p>考级会结束，<b>练习不会。</b></p>
+              <span>Practice is a quiet kind of confidence.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 04 life ===== -->
+      <section class="scene" data-scene="4" aria-label="日常">
+        <span class="ghost" aria-hidden="true">04</span>
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="eyebrow reveal">04 — Off Duty / 日常</div>
+            <div class="scene-index reveal" style="--d:1">LIFE, NOT A GAP</div>
+          </div>
+
+          <div class="life-head">
+            <h2 class="reveal" style="--d:1">生活不是简历的留白，<br>是它的<span>底色</span>。</h2>
+            <p class="sub reveal" style="--d:2">认真生活，和认真学习，是同一件事。猫、歌、和那些没写进成绩单的时刻，构成了我。</p>
+          </div>
+
+          <div class="life-grid">
+            <article class="life-card reveal" id="catCard" style="--d:2">
+              <div class="life-top"><h3>撸猫 <span>Cat person</span></h3><span class="idx">A / 01</span></div>
+              <div class="life-visual cat-stage" id="catStage">
+                <svg class="cat" id="cat" viewBox="0 0 420 420" fill="none" aria-label="一只会看着你的猫">
+                  <circle cx="210" cy="210" r="152" fill="rgba(201,244,91,.055)"/>
+                  <circle cx="210" cy="210" r="152" stroke="rgba(201,244,91,.16)"/>
+                  <path d="M68 118v10M63 123h10" stroke="rgba(201,244,91,.45)" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="340" cy="112" r="2" fill="#C9F45B"/>
+                  <circle cx="82" cy="306" r="2" fill="#E8603C"/>
+                  <path class="tail" d="M280 348C348 364 386 320 370 278C359 249 327 247 322 270C318 290 340 298 354 284" stroke="#C9F45B" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M150 300C150 268 174 250 210 250C246 250 270 268 270 300L282 354C284 378 266 394 242 394H178C154 394 136 378 138 354Z" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2.2"/>
+                  <path d="M210 296C226 296 238 318 238 342C238 364 225 378 210 378C195 378 182 364 182 342C182 318 194 296 210 296Z" fill="rgba(242,238,230,.055)"/>
+                  <ellipse cx="178" cy="386" rx="26" ry="13" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2"/>
+                  <ellipse cx="242" cy="386" rx="26" ry="13" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2"/>
+                  <path d="M166 387v7M178 387v7M190 387v7M230 387v7M242 387v7M254 387v7" stroke="rgba(242,238,230,.35)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M130 128L108 46L190 80Z" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M290 128L312 46L230 80Z" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M120 176C120 116 156 84 210 84C264 84 300 116 300 176C300 208 290 232 272 248C254 264 234 272 210 272C186 272 166 264 148 248C130 232 120 208 120 176Z" fill="#0C0F14" stroke="#F2EEE6" stroke-width="2.4"/>
+                  <path d="M132 116L120 68L166 88Z" fill="rgba(232,96,60,.45)"/>
+                  <path d="M288 116L300 68L254 88Z" fill="rgba(232,96,60,.45)"/>
+                  <path d="M196 102V118M210 98V116M224 102V118" stroke="rgba(242,238,230,.42)" stroke-width="2" stroke-linecap="round"/>
+                  <g class="blink">
+                    <path d="M146 174C158 160 182 160 194 174C182 188 158 188 146 174Z" fill="#F2EEE6"/>
+                    <path d="M226 174C238 160 262 160 274 174C262 188 238 188 226 174Z" fill="#F2EEE6"/>
+                    <g class="pupil" id="pupilL"><ellipse cx="170" cy="174" rx="5" ry="10.5" fill="#080A0D"/><circle cx="168" cy="169" r="2" fill="#C9F45B"/></g>
+                    <g class="pupil" id="pupilR"><ellipse cx="250" cy="174" rx="5" ry="10.5" fill="#080A0D"/><circle cx="248" cy="169" r="2" fill="#C9F45B"/></g>
+                  </g>
+                  <path d="M210 210L202 219H218Z" fill="#E8603C"/>
+                  <path d="M210 219V226M210 226C204 233 197 233 193 229M210 226C216 233 223 233 227 229" stroke="#F2EEE6" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M146 214L96 204M146 224L94 226M148 234L102 246M274 214L324 204M274 224L326 226M272 234L318 246" stroke="rgba(242,238,230,.42)" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M150 256C176 272 244 272 270 256" stroke="#C9F45B" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="201" y="264" width="18" height="14" rx="3" fill="#C9F45B"/>
+                  <text x="210" y="274.5" text-anchor="middle" fill="#080A0D" font-family="monospace" font-size="7" font-weight="700">Z</text>
+                </svg>
+                <div class="hearts" id="hearts"></div>
+                <span class="purr" id="purr">purr…</span>
+              </div>
+              <p class="life-copy">猫教会我：<b>松弛不是懈怠，是另一种专注。</b>它可以在窗边坐很久，只为了等一束刚好落下来的光。</p>
+              <p class="life-hint">移动指针，它会看着你 · Click for a purr</p>
+            </article>
+
+            <article class="life-card reveal" id="waveCard" style="--d:3">
+              <div class="life-top"><h3>唱歌 <span>Singing</span></h3><span class="idx">B / 02</span></div>
+              <div class="life-visual" id="waveStage">
+                <div class="wave-stage" id="wave" aria-label="随指针变化的声波"></div>
+                <div class="wave-meta"><span>Vocal / Frequency</span><span id="waveHz">440.0 Hz</span></div>
+              </div>
+              <p class="life-copy">唱歌是我给情绪找的出口。<b>有些话说不清楚，就交给旋律。</b>不用唱给谁听，唱给自己也算数。</p>
+              <p class="life-hint">移动指针，改变声场 · Move to modulate</p>
+            </article>
+
+            <div class="life-quote reveal" style="--d:4">
+              <p>把日子过好，<b>也是一种能力。</b></p>
+              <span>Off duty, still on brand.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 05 coda ===== -->
+      <section class="scene coda" data-scene="5" aria-label="尾声">
+        <span class="ghost" aria-hidden="true">05</span>
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="eyebrow reveal">05 — Coda / 尾声</div>
+            <div class="scene-index reveal" style="--d:1">STAY SERIOUS · STAY CURIOUS</div>
+          </div>
+
+          <div class="coda-main">
+            <div>
+              <h2 class="coda-title reveal" style="--d:1">保持认真，<br>保持<span>好奇</span>。</h2>
+              <p class="coda-en reveal" style="--d:2"><b>STAY SERIOUS. STAY CURIOUS.</b><br>AND KEEP MOVING RIGHT.</p>
+              <p class="lead reveal" style="--d:3;margin-top:22px;max-width:34ch;color:var(--muted);font-size:13.5px;line-height:1.9">
+                从无锡到天津，再到武汉，我的坐标还在更新。如果你也相信认真有回声，欢迎留下一句话——让我知道你来过。
+              </p>
+              <div class="coda-actions reveal" style="--d:4">
+                <button class="pill fill" id="saveContact">保存联系方式 <span>↓</span></button>
+                <button class="pill" id="copyLink">复制链接 <span>⧉</span></button>
+                <a class="pill" href="https://share.traecontent.cn/artifact/IV75C.MYNC6KYO" target="_blank" rel="noopener" style="text-decoration:none" aria-label="打开个人作品集：我的衣柜（新标签页）">作品集 · 我的衣柜 <span>↗</span></a>
+                <button class="pill" id="backTop">回到开头 <span>↑</span></button>
+              </div>
+            </div>
+
+            <aside class="guestbook reveal" style="--d:3" aria-label="访客留言与访问统计">
+              <div class="gb-head">
+                <div>
+                  <div class="gb-kicker">Guest signal / 访客回声</div>
+                  <h3>留下你的一句话</h3>
+                </div>
+                <div class="gb-stats" aria-live="polite">
+                  <div class="gb-stat"><strong id="visitCount">—</strong><span>访问</span></div>
+                  <div class="gb-stat"><strong id="messageCount">—</strong><span>留言</span></div>
+                </div>
+              </div>
+              <form class="guestbook-form" id="guestbookForm" novalidate>
+                <input class="gb-input" id="messageName" name="name" type="text" maxlength="24" autocomplete="name" placeholder="你的称呼（最多 24 字）" required aria-label="你的称呼" />
+                <textarea class="gb-input" id="messageContent" name="content" maxlength="180" rows="2" placeholder="想说的话（最多 180 字）" required aria-label="留言内容"></textarea>
+                <input class="gb-trap" id="messageWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="gb-form-foot">
+                  <span class="gb-status" id="guestbookStatus" role="status" aria-live="polite">正在连接公开留言服务…</span>
+                  <button class="gb-submit" id="guestbookSubmit" type="submit">发送留言 <span>↗</span></button>
+                </div>
+              </form>
+              <div class="gb-list" id="messageList" aria-live="polite">
+                <p class="gb-empty">READING THE SIGNAL…<br>正在读取留言</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="coda-foot">
+            <span><b>周俊屹</b> © 2026 · PERSONAL SITE</span>
+            <span>BUILT AS A JOURNEY, NOT A TEMPLATE.</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const html = document.documentElement;
+  const track = $('#track');
+  const scenes = $$('.scene');
+  const navBtns = $$('#sceneNav button');
+  const N = scenes.length;
+
+  /* ---------- layout mode ---------- */
+  let simple = matchMedia('(max-width: 900px)').matches || reduce;
+  const applyMode = () => {
+    html.classList.toggle('is-simple', simple);
+    html.classList.toggle('no-motion', reduce);
+  };
+  applyMode();
+
+  /* ---------- loader ---------- */
+  const loader = $('#loader'), loadPct = $('#loadPct'), loadBar = $('#loadBar');
+  let loadVal = 0;
+  const stopLoader = () => {
+    loader.classList.add('done');
+    html.classList.add('loaded');
+    setTimeout(() => { loader.style.display = 'none'; }, 1100);
+  };
+  if (reduce) { stopLoader(); }
+  else {
+    const tick = () => {
+      loadVal = Math.min(100, loadVal + Math.random() * 22 + 6);
+      loadPct.textContent = String(Math.floor(loadVal)).padStart(2, '0');
+      loadBar.style.width = loadVal + '%';
+      if (loadVal < 100) requestAnimationFrame(tick);
+      else setTimeout(stopLoader, 380);
+    };
+    requestAnimationFrame(tick);
+    window.addEventListener('load', () => { loadVal = 100; loadPct.textContent = '100'; loadBar.style.width = '100%'; }, { once: true });
+    setTimeout(stopLoader, 2400);
+  }
+
+  /* ---------- clock ---------- */
+  const clock = $('#clock');
+  const fmt = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const setClock = () => { clock.textContent = fmt.format(new Date()); };
+  setClock(); setInterval(setClock, 1000);
+
+  /* ---------- cursor ---------- */
+  const cursor = $('#cursor'), cursorDot = $('#cursorDot');
+  const fine = matchMedia('(pointer:fine)').matches;
+  if (fine && !simple) {
+    html.classList.add('has-cursor');
+    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      cursorDot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`;
+    }, { passive: true });
+    const loop = () => {
+      cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+      cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.addEventListener('pointerover', e => {
+      const el = e.target.closest('a,button,.string,.cat,[data-cursor]');
+      if (!el) return;
+      cursor.classList.add('hover');
+      cursor.dataset.label = el.dataset.cursor || (el.id === 'cat' ? 'PURR' : el.classList.contains('string') ? 'PLUCK' : '');
+    });
+    document.addEventListener('pointerout', e => {
+      if (e.target.closest('a,button,.string,.cat,[data-cursor]')) cursor.classList.remove('hover');
+    });
+  }
+
+  /* ---------- horizontal engine ---------- */
+  let active = -1, currentX = 0, targetX = 0, rafId = 0;
+  const progressBar = $('#progressBar');
+  const setActive = i => {
+    if (i === active) return;
+    active = i;
+    scenes.forEach((s, j) => {
+      s.classList.toggle('in-view', Math.abs(j - i) <= 1);
+      s.classList.toggle('is-active', j === i);
+    });
+    navBtns.forEach((b, j) => b.classList.toggle('is-active', j === i));
+    document.body.dataset.scene = String(i);
+    if (i >= 2) runCounters(scenes[i]);
+    if (i === 2) runCounters(scenes[2]);
+  };
+
+  const update = () => {
+    if (simple) {
+      const y = scrollY;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progressBar.style.width = Math.min(100, (y / Math.max(1, max)) * 100) + '%';
+      return;
+    }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+    targetX = -p * (N - 1) * innerWidth;
+    currentX += (targetX - currentX) * (reduce ? 1 : .1);
+    track.style.transform = `translate3d(${currentX}px,0,0)`;
+    progressBar.style.width = (p * 100) + '%';
+    const idx = Math.min(N - 1, Math.max(0, Math.round(-currentX / innerWidth)));
+    setActive(idx);
+  };
+  const loop = () => { update(); rafId = requestAnimationFrame(loop); };
+  if (!simple) { loop(); } else {
+    addEventListener('scroll', update, { passive: true }); update();
+  }
+
+  /* scene reveals + counters on mobile */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        runCounters(e.target);
+      }
+    });
+  }, { threshold: .18 });
+  if (simple) scenes.forEach(s => io.observe(s));
+
+  /* counters */
+  const counted = new WeakSet();
+  function runCounters(scope) {
+    if (counted.has(scope)) return;
+    counted.add(scope);
+    $$('[data-count]', scope).forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.dec || '0', 10);
+      const dur = 1600;
+      const start = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(dec);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(dec);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* nav */
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = +btn.dataset.target;
+      if (simple) {
+        scenes[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const y = (i / (N - 1)) * max;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* keyboard */
+  addEventListener('keydown', e => {
+    if (simple) return;
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      const i = Math.min(N - 1, active + 1);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      window.scrollTo({ top: (i / (N - 1)) * max, behavior: 'smooth' });
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      const i = Math.max(0, active - 1);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      window.scrollTo({ top: (i / (N - 1)) * max, behavior: 'smooth' });
+    }
+  });
+
+  /* resize */
+  let rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const next = matchMedia('(max-width: 900px)').matches || reduce;
+      if (next !== simple) { simple = next; applyMode(); }
+      if (!simple) { currentX = targetX = -scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * (N - 1) * innerWidth; }
+    }, 160);
+  }, { passive: true });
+
+  /* ---------- audio ---------- */
+  let ctx = null, soundOn = true;
+  const soundBtn = $('#soundBtn'), soundTxt = $('#soundTxt');
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundTxt.textContent = soundOn ? 'Sound on' : 'Sound off';
+  });
+  const pluck = freq => {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime;
+      const g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(3400, t);
+      f.frequency.exponentialRampToValueAtTime(520, t + 1.35);
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.16, t + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, t + 1.65);
+      f.connect(g); g.connect(ctx.destination);
+      [{ m: 1, v: .7 }, { m: 2.01, v: .18 }, { m: 3.02, v: .07 }].forEach(o => {
+        const osc = ctx.createOscillator();
+        osc.type = o.m === 1 ? 'triangle' : 'sine';
+        osc.frequency.value = freq * o.m;
+        const og = ctx.createGain(); og.gain.value = o.v;
+        osc.connect(og); og.connect(f);
+        osc.start(t); osc.stop(t + 1.7);
+      });
+    } catch (err) { /* silent */ }
+  };
+  const stringsEl = $('#strings');
+  if (stringsEl) {
+    const pent = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51];
+    const names = ['D4', 'E4', 'F#4', 'A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6', 'E6'];
+    pent.forEach((f, i) => {
+      const row = document.createElement('div');
+      row.className = 'string';
+      row.dataset.cursor = 'PLUCK';
+      row.innerHTML = `<span class="note">${names[i]}</span><span class="bridge"></span><span class="wire"></span><span class="pulse"></span>`;
+      const hit = () => {
+        row.classList.remove('plucked');
+        void row.offsetWidth;
+        row.classList.add('plucked');
+        pluck(f);
+        setTimeout(() => row.classList.remove('plucked'), 700);
+      };
+      row.addEventListener('pointerdown', hit);
+      row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } });
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', `拨动 ${names[i]} 弦`);
+      stringsEl.appendChild(row);
+    });
+  }
+
+  /* ---------- cat ---------- */
+  const cat = $('#cat'), catStage = $('#catStage'), hearts = $('#hearts'), purr = $('#purr');
+  if (cat && catStage) {
+    const pL = $('#pupilL'), pR = $('#pupilR');
+    catStage.addEventListener('pointermove', e => {
+      const r = catStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      const dx = Math.max(-6, Math.min(6, x * 12));
+      const dy = Math.max(-5, Math.min(5, y * 10));
+      if (pL) pL.setAttribute('transform', `translate(${dx},${dy})`);
+      if (pR) pR.setAttribute('transform', `translate(${dx},${dy})`);
+    });
+    catStage.addEventListener('pointerleave', () => {
+      if (pL) pL.removeAttribute('transform');
+      if (pR) pR.removeAttribute('transform');
+    });
+    const purrNow = () => {
+      purr.classList.remove('show'); void purr.offsetWidth; purr.classList.add('show');
+      for (let i = 0; i < 5; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart';
+        h.textContent = ['♥', '✦', '♥'][i % 3];
+        h.style.left = (38 + Math.random() * 24) + '%';
+        h.style.bottom = (30 + Math.random() * 16) + '%';
+        h.style.animationDelay = (i * 70) + 'ms';
+        h.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg');
+        hearts.appendChild(h);
+        setTimeout(() => h.remove(), 1700);
+      }
+    };
+    catStage.addEventListener('click', purrNow);
+    cat.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); purrNow(); } });
+    cat.setAttribute('tabindex', '0');
+    cat.setAttribute('role', 'button');
+    cat.setAttribute('aria-label', '点击猫咪，听一声呼噜');
+  }
+
+  /* ---------- waveform ---------- */
+  const wave = $('#wave'), waveStage = $('#waveStage'), waveHz = $('#waveHz');
+  if (wave) {
+    const BARS = 54;
+    const bars = [];
+    for (let i = 0; i < BARS; i++) {
+      const b = document.createElement('i');
+      b.className = 'wave-bar';
+      wave.appendChild(b); bars.push(b);
+    }
+    let mx = .5, my = .5, inside = false;
+    waveStage.addEventListener('pointermove', e => {
+      const r = waveStage.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width;
+      my = (e.clientY - r.top) / r.height;
+      inside = true;
+    });
+    waveStage.addEventListener('pointerleave', () => { inside = false; mx = .5; my = .5; });
+    let t0 = performance.now();
+    const waveLoop = now => {
+      const t = (now - t0) / 1000;
+      if (document.body.dataset.scene === '4' || simple) {
+        for (let i = 0; i < BARS; i++) {
+          const p = i / BARS;
+          const env = inside ? Math.max(0, 1 - Math.abs(p - mx) * 2.4) : .18;
+          const s = .16 + Math.abs(Math.sin(t * 2.1 + i * .42)) * .34
+            + Math.abs(Math.sin(t * .8 + i * .13)) * .12
+            + env * (my * .5 + .45) * (.6 + .4 * Math.sin(t * 3.4 + i * .5));
+          bars[i].style.transform = `scaleY(${Math.min(1, s)})`;
+        }
+        if (waveHz) waveHz.textContent = (220 + mx * 660 + (inside ? 40 : 0)).toFixed(1) + ' Hz';
+      }
+      requestAnimationFrame(waveLoop);
+    };
+    requestAnimationFrame(waveLoop);
+  }
+
+  /* ---------- vcard ---------- */
+  const saveBtn = $('#saveContact');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const url = location.href.split('#')[0];
+      const vcf = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'FN:周俊屹', 'N:周;俊屹;;;',
+        'ORG:武汉理工大学;数字经济 2502 班', 'TITLE:数字经济',
+        'ADR;TYPE=WORK:;;武汉;湖北;;;中国', `URL:${url}`, 'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '周俊屹.vcf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      saveBtn.querySelector('span').textContent = '已保存 ✓';
+      setTimeout(() => saveBtn.querySelector('span').textContent = '↓', 2200);
+    });
+  }
+
+  const copyBtn = $('#copyLink');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href.split('#')[0]);
+        copyBtn.querySelector('span').textContent = '已复制 ✓';
+      } catch (e) {
+        copyBtn.querySelector('span').textContent = '请手动复制';
+      }
+      setTimeout(() => copyBtn.querySelector('span').textContent = '⧉', 2200);
+    });
+  }
+
+  const back = $('#backTop');
+  if (back) back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- guestbook / live backend ---------- */
+  const guestbookForm = $('#guestbookForm');
+  if (guestbookForm) {
+    const nameInput = $('#messageName'), contentInput = $('#messageContent');
+    const websiteInput = $('#messageWebsite'), submitBtn = $('#guestbookSubmit');
+    const statusEl = $('#guestbookStatus'), listEl = $('#messageList');
+    const visitCountEl = $('#visitCount'), messageCountEl = $('#messageCount');
+    const timeFormat = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    });
+    let messages = [];
+    let visits = 0;
+    let messageTotal = 0;
+
+    const setStatus = (text, type = '') => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = 'gb-status' + (type ? ` is-${type}` : '');
+    };
+
+    const setCount = (el, value) => {
+      if (!el || !Number.isFinite(Number(value))) return;
+      el.textContent = String(Math.max(0, Number(value)));
+    };
+
+    const renderMessages = () => {
+      if (!listEl) return;
+      listEl.replaceChildren();
+      if (!messages.length) {
+        const empty = document.createElement('p');
+        empty.className = 'gb-empty';
+        empty.textContent = 'NO SIGNAL YET / 还没有留言，来做第一个。';
+        listEl.appendChild(empty);
+        return;
+      }
+      messages.forEach(message => {
+        const item = document.createElement('article');
+        item.className = 'gb-message';
+
+        const head = document.createElement('div');
+        head.className = 'gb-message-head';
+        const name = document.createElement('span');
+        name.className = 'gb-message-name';
+        name.textContent = message.name;
+        const time = document.createElement('time');
+        time.className = 'gb-message-time';
+        const date = new Date(message.createdAt);
+        time.dateTime = Number.isNaN(date.getTime()) ? '' : date.toISOString();
+        time.textContent = Number.isNaN(date.getTime()) ? '刚刚' : timeFormat.format(date);
+        head.append(name, time);
+
+        const text = document.createElement('p');
+        text.className = 'gb-message-text';
+        text.textContent = message.content;
+        item.append(head, text);
+        listEl.appendChild(item);
+      });
+    };
+
+    const readJson = async (response) => {
+      try { return await response.json(); }
+      catch (_error) { return {}; }
+    };
+
+    const rememberVisit = async () => {
+      const storageKey = 'zj_visit_recorded';
+      try {
+        if (sessionStorage.getItem(storageKey)) return null;
+      } catch (_error) { /* storage can be unavailable in private mode */ }
+
+      const response = await fetch('/api/visit', { method: 'POST' });
+      const data = await readJson(response);
+      if (!response.ok) throw new Error(data.error || '访问统计暂时不可用');
+      try { sessionStorage.setItem(storageKey, '1'); } catch (_error) { /* optional */ }
+      return data;
+    };
+
+    const loadGuestbook = async () => {
+      try {
+        const [statsResponse, messagesResponse, visitData] = await Promise.all([
+          fetch('/api/stats'),
+          fetch('/api/messages?limit=8'),
+          rememberVisit().catch(() => null)
+        ]);
+        if (!statsResponse.ok || !messagesResponse.ok) throw new Error('offline');
+        const [statsData, messageData] = await Promise.all([
+          statsResponse.json(),
+          messagesResponse.json()
+        ]);
+
+        visits = visitData?.visits ?? statsData.visits ?? 0;
+        messageTotal = statsData.messages ?? 0;
+        messages = Array.isArray(messageData.messages) ? messageData.messages : [];
+        setCount(visitCountEl, visits);
+        setCount(messageCountEl, messageTotal);
+        renderMessages();
+        setStatus('留言服务在线 · 欢迎留下你的回声');
+      } catch (_error) {
+        setStatus('留言服务暂时离线，请稍后刷新', 'error');
+        if (listEl) {
+          listEl.replaceChildren();
+          const empty = document.createElement('p');
+          empty.className = 'gb-empty';
+          empty.textContent = 'SIGNAL OFFLINE / 暂时无法读取留言';
+          listEl.appendChild(empty);
+        }
+      }
+    };
+
+    guestbookForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      const content = contentInput.value.trim();
+      if (!name || !content) {
+        setStatus('请先填写称呼和留言内容', 'error');
+        (!name ? nameInput : contentInput).focus();
+        return;
+      }
+      if ([...name].length > 24 || [...content].length > 180) {
+        setStatus('请把称呼控制在 24 字、留言控制在 180 字以内', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus('正在发送…');
+      try {
+        const response = await fetch('/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, content, website: websiteInput ? websiteInput.value : ''
+          })
+        });
+        const data = await readJson(response);
+        if (!response.ok) throw new Error(data.error || '留言发送失败，请稍后再试');
+
+        messages = [data.message, ...messages].slice(0, 8);
+        messageTotal = data.count ?? messageTotal + 1;
+        contentInput.value = '';
+        setCount(messageCountEl, messageTotal);
+        renderMessages();
+        setStatus('留言已送达，感谢你 ✓', 'ok');
+      } catch (error) {
+        setStatus(error.message || '留言发送失败，请稍后再试', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    contentInput.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+        guestbookForm.requestSubmit();
+      }
+    });
+
+    loadGuestbook();
+  }
+
+  /* ---------- deep link (?scene=2 / #2) ---------- */
+  const m = (location.search.match(/[?&]scene=(\d+)/) || location.hash.match(/#s?(\d+)/));
+  if (m) {
+    const i = Math.min(N - 1, Math.max(0, parseInt(m[1], 10)));
+    setTimeout(() => {
+      if (simple) {
+        scenes[i].scrollIntoView({ block: 'start', behavior: 'auto' });
+      } else {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const y = (i / (N - 1)) * max;
+        window.scrollTo(0, y);
+        currentX = targetX = -y / Math.max(1, max) * (N - 1) * innerWidth;
+        track.style.transform = `translate3d(${currentX}px,0,0)`;
+      }
+      setActive(i);
+    }, 60);
+  } else if (simple) {
+    setActive(0);
+  }
+
+  /* expose for debugging */
+  window.__site = { get active() { return active; }, get simple() { return simple; } };
+})();
+</script>
+</body>
+</html>
