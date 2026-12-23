@@ -1,0 +1,20 @@
+{
+  "name": "zhou-junyi-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "周俊屹的个人网站：动态视觉作品集 + Express/SQLite 留言与访问统计后端",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0"
+  }
+}
