@@ -9,7 +9,8 @@
 ## 在线功能
 
 - 原有 6 个章节的动态视觉、横向滚动、古筝音色、猫咪互动和声波效果
-- 站内可交互的个人作品集《我的衣柜》：衣物管理、穿搭、洗护、断舍离及本地/JSON 备份
+- 站内可交互的个人作品集《我的衣柜》：衣物管理、穿搭、洗护、断舍离、本地/JSON 备份和浏览器云端同步
+- 站内 Vite + React 作品集《手边》：极简物品清单、分类筛选、本地存储、浅色/深色切换和浏览器云端同步
 - 后端访问统计：展示累计访问次数与独立访客记录
 - 公开留言墙：访客填写称呼和留言，保存后立即显示
 - 前后端校验：长度限制、文本清理、蜜罐字段、请求频率限制
@@ -22,6 +23,7 @@
 - 后端：Node.js、Express
 - 本地数据库：SQLite（Node.js 内置 `node:sqlite`）
 - 线上持久存储：Netlify Blobs（免费托管，无需额外数据库账户）
+- 第二个作品集源码：Vite + React，位于 `projects/item-list/`
 - 安全与限流：Helmet、express-rate-limit
 - 测试：Node.js 内置测试运行器
 
@@ -59,6 +61,10 @@ npm test
 | `POST` | `/api/visit` | 记录一次访问，并通过 Cookie 识别回访 |
 | `GET` | `/api/messages?limit=8` | 读取最新公开留言 |
 | `POST` | `/api/messages` | 发布留言 |
+| `GET` | `/api/portfolio/wardrobe` | 读取当前浏览器的衣柜作品集同步数据 |
+| `PUT` | `/api/portfolio/wardrobe` | 保存当前浏览器的衣柜作品集同步数据 |
+| `GET` | `/api/portfolio/items` | 读取当前浏览器的物品清单同步数据 |
+| `PUT` | `/api/portfolio/items` | 保存当前浏览器的物品清单同步数据 |
 
 发布留言的请求示例：
 
@@ -100,12 +106,16 @@ npm test
 .
 ├── public/
 │   ├── index.html        # 个人网站主页、留言墙与前端交互
+│   ├── items/            # 手边物品清单 Vite 构建产物
 │   └── portfolio/
 │       └── index.html    # 站内可交互作品集《我的衣柜》
 ├── docs/
 │   ├── index.html        # GitHub Pages 发布副本
+│   ├── items/            # GitHub Pages 物品清单构建产物
 │   └── portfolio/
 │       └── index.html    # GitHub Pages 站内作品集
+├── projects/
+│   └── item-list/        # Vite + React 极简物品清单源码
 ├── netlify/
 │   └── functions/
 │       └── api.mjs       # 线上 Netlify 函数与 Blobs 持久存储
