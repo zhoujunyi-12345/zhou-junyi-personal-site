@@ -1292,6 +1292,11 @@ html.is-simple .scroll-cue .zh{font-size:8.5px;white-space:nowrap}
     const websiteInput = $('#messageWebsite'), submitBtn = $('#guestbookSubmit');
     const statusEl = $('#guestbookStatus'), listEl = $('#messageList');
     const visitCountEl = $('#visitCount'), messageCountEl = $('#messageCount');
+    const API_ORIGIN = location.hostname.endsWith('.github.io')
+      ? 'https://zhou-junyi-personal-site.netlify.app'
+      : '';
+    const apiFetch = (path, options) => fetch(API_ORIGIN + path, options);
+    const visitorStorageKey = 'zj_visitor_client';
     const timeFormat = new Intl.DateTimeFormat('zh-CN', {
       timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric',
       hour: '2-digit', minute: '2-digit', hour12: false
@@ -1350,13 +1355,28 @@ html.is-simple .scroll-cue .zh{font-size:8.5px;white-space:nowrap}
       catch (_error) { return {}; }
     };
 
+    const getVisitorId = () => {
+      try {
+        let id = localStorage.getItem(visitorStorageKey);
+        if (/^[a-f0-9-]{36}$/i.test(id || '')) return id;
+        id = crypto.randomUUID();
+        localStorage.setItem(visitorStorageKey, id);
+        return id;
+      } catch (_error) {
+        return '';
+      }
+    };
+
     const rememberVisit = async () => {
       const storageKey = 'zj_visit_recorded';
       try {
         if (sessionStorage.getItem(storageKey)) return null;
       } catch (_error) { /* storage can be unavailable in private mode */ }
 
-      const response = await fetch('/api/visit', { method: 'POST' });
+      const headers = {};
+      const visitorId = getVisitorId();
+      if (API_ORIGIN && visitorId) headers['X-Visitor-Id'] = visitorId;
+      const response = await apiFetch('/api/visit', { method: 'POST', headers });
       const data = await readJson(response);
       if (!response.ok) throw new Error(data.error || '访问统计暂时不可用');
       try { sessionStorage.setItem(storageKey, '1'); } catch (_error) { /* optional */ }
@@ -1366,8 +1386,8 @@ html.is-simple .scroll-cue .zh{font-size:8.5px;white-space:nowrap}
     const loadGuestbook = async () => {
       try {
         const [statsResponse, messagesResponse, visitData] = await Promise.all([
-          fetch('/api/stats'),
-          fetch('/api/messages?limit=8'),
+          apiFetch('/api/stats'),
+          apiFetch('/api/messages?limit=8'),
           rememberVisit().catch(() => null)
         ]);
         if (!statsResponse.ok || !messagesResponse.ok) throw new Error('offline');
@@ -1412,7 +1432,7 @@ html.is-simple .scroll-cue .zh{font-size:8.5px;white-space:nowrap}
       submitBtn.disabled = true;
       setStatus('正在发送…');
       try {
-        const response = await fetch('/api/messages', {
+        const response = await apiFetch('/api/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
