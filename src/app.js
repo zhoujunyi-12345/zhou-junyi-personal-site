@@ -15,7 +15,9 @@ const LIMITS = {
   name: 24,
   message: 180,
   list: 12,
+  portfolioBytes: 512 * 1024,
 };
+const PORTFOLIO_PROJECTS = new Set(['wardrobe', 'items']);
 
 function charLength(value) {
   return [...value].length;
@@ -54,6 +56,13 @@ function visitorKeyFrom(request) {
     .digest('hex');
 
   return { visitorId, key };
+}
+
+function portfolioVisitorKeyFrom(request) {
+  const cookies = parseCookies(request.headers.cookie);
+  const visitorId = request.headers['x-visitor-id'] || cookies.zj_visitor;
+  if (!/^[a-f0-9-]{36}$/i.test(visitorId || '')) return null;
+  return crypto.createHash('sha256').update(`portfolio:${visitorId}`).digest('hex');
 }
 
 function toPublicMessage(row) {
@@ -95,6 +104,14 @@ export function createApp(options = {}) {
 
     CREATE INDEX IF NOT EXISTS idx_messages_visible_created
       ON messages (is_visible, created_at DESC, id DESC);
+
+    CREATE TABLE IF NOT EXISTS portfolio_snapshots (
+      project TEXT NOT NULL,
+      visitor_key TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (project, visitor_key)
+    );
   `);
 
   const app = express();
@@ -107,7 +124,12 @@ export function createApp(options = {}) {
       crossOriginEmbedderPolicy: false,
     }),
   );
-  app.use(express.json({ limit: '16kb' }));
+  const standardJson = express.json({ limit: '16kb' });
+  const portfolioJson = express.json({ limit: '512kb' });
+  app.use((request, response, next) => {
+    const parser = request.path.startsWith('/api/portfolio/') ? portfolioJson : standardJson;
+    return parser(request, response, next);
+  });
 
   if (!testing) {
     app.use(
@@ -129,6 +151,16 @@ export function createApp(options = {}) {
         standardHeaders: 'draft-8',
         legacyHeaders: false,
         message: { error: '访问太频繁了，请稍后再试。' },
+      }),
+    );
+    app.use(
+      '/api/portfolio',
+      rateLimit({
+        windowMs: 60 * 1000,
+        limit: 120,
+        standardHeaders: 'draft-8',
+        legacyHeaders: false,
+        message: { error: '同步太频繁了，请稍后再试。' },
       }),
     );
   }
@@ -241,6 +273,63 @@ export function createApp(options = {}) {
       .get().total;
 
     response.status(201).json({ message, count });
+  });
+
+  app.get('/api/portfolio/:project', (request, response) => {
+    const { project } = request.params;
+    if (!PORTFOLIO_PROJECTS.has(project)) {
+      return response.status(404).json({ error: '作品集不存在。' });
+    }
+    const visitorKey = portfolioVisitorKeyFrom(request);
+    if (!visitorKey) {
+      return response.status(400).json({ error: '缺少浏览器同步标识。' });
+    }
+
+    const row = db
+      .prepare('SELECT data_json, updated_at FROM portfolio_snapshots WHERE project = ? AND visitor_key = ?')
+      .get(project, visitorKey);
+    response.set('Cache-Control', 'no-store');
+    if (!row) {
+      return response.json({ data: null, updatedAt: null });
+    }
+    try {
+      return response.json({ data: JSON.parse(row.data_json), updatedAt: row.updated_at });
+    } catch (_error) {
+      return response.json({ data: null, updatedAt: row.updated_at });
+    }
+  });
+
+  app.put('/api/portfolio/:project', (request, response) => {
+    const { project } = request.params;
+    if (!PORTFOLIO_PROJECTS.has(project)) {
+      return response.status(404).json({ error: '作品集不存在。' });
+    }
+    const visitorKey = portfolioVisitorKeyFrom(request);
+    if (!visitorKey) {
+      return response.status(400).json({ error: '缺少浏览器同步标识。' });
+    }
+    if (!request.body || typeof request.body !== 'object' || request.body.data == null) {
+      return response.status(400).json({ error: '缺少作品集数据。' });
+    }
+    if (typeof request.body.data !== 'object') {
+      return response.status(400).json({ error: '作品集数据格式不正确。' });
+    }
+
+    const dataJson = JSON.stringify(request.body.data);
+    if (Buffer.byteLength(dataJson) > LIMITS.portfolioBytes) {
+      return response.status(413).json({ error: '作品集数据过大，无法同步。' });
+    }
+    const updatedAt = new Date().toISOString();
+    db.prepare(
+      `INSERT INTO portfolio_snapshots (project, visitor_key, data_json, updated_at)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(project, visitor_key) DO UPDATE SET
+         data_json = excluded.data_json,
+         updated_at = excluded.updated_at`,
+    ).run(project, visitorKey, dataJson, updatedAt);
+
+    response.set('Cache-Control', 'no-store');
+    response.json({ ok: true, updatedAt });
   });
 
   app.use('/api', (_request, response) => {
