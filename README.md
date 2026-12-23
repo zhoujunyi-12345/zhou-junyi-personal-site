@@ -1,6 +1,6 @@
 # 周俊屹 · 个人网站
 
-这是课程提交用的完整个人网站项目：保留原有动态视觉作品集，并接入可实际工作的 Node.js 后端、SQLite 数据库和公开留言墙。
+这是课程提交用的完整个人网站项目：保留原有动态视觉作品集，并接入可实际工作的 Node.js 后端、持久数据存储和公开留言墙。
 
 ## 在线功能
 
@@ -15,7 +15,8 @@
 
 - 前端：HTML、CSS、原生 JavaScript
 - 后端：Node.js、Express
-- 数据库：SQLite（Node.js 内置 `node:sqlite`）
+- 本地数据库：SQLite（Node.js 内置 `node:sqlite`）
+- 线上持久存储：Netlify Blobs（免费托管，无需额外数据库账户）
 - 安全与限流：Helmet、express-rate-limit
 - 测试：Node.js 内置测试运行器
 
@@ -42,7 +43,7 @@ npm run dev
 npm test
 ```
 
-测试覆盖健康检查、访问统计、留言提交、参数校验、留言读取与 API 404 处理。
+测试覆盖健康检查、访问统计、留言提交、参数校验、留言读取、API 404 处理，以及 Netlify 部署版本的存储流程。
 
 ## 后端接口
 
@@ -77,15 +78,16 @@ npm test
 
 ## 部署
 
-项目包含 `render.yaml`，可在 Render 中通过 Blueprint 部署，也可以创建 Node Web Service 并填写：
+推荐使用 Netlify 托管。`netlify.toml` 已配置好静态目录和 Serverless Function：
 
-- Build Command：`npm install`
-- Start Command：`npm start`
-- Health Check Path：`/api/health`
+- 发布目录：`public`
+- 函数目录：`netlify/functions`
+- 线上接口入口：`netlify/functions/api.mjs`
+- 线上数据存储：Netlify Blobs
 
-部署完成后，首页、静态资源和 `/api/*` 由同一个公开网址提供，不需要额外配置跨域。
+在 Netlify 中导入本 GitHub 仓库后，不需要填写 Build Command，直接发布即可。首页、静态资源和 `/api/*` 由同一个公开网址提供，不需要额外配置跨域，留言与访问统计会持久保存。
 
-Render 免费实例的本地磁盘属于临时文件系统；如果以后需要长期保留留言，建议升级并挂载持久磁盘，或把 SQLite 换成托管数据库。课程演示和当前访问期间可以正常使用。
+`render.yaml` 也保留了传统 Node Web Service 的配置，便于以后迁移到 Render；免费 Render 实例的本地磁盘属于临时文件系统，如果使用该方案并需要长期保留留言，应升级并挂载持久磁盘。
 
 ## 项目结构
 
@@ -93,11 +95,16 @@ Render 免费实例的本地磁盘属于临时文件系统；如果以后需要�
 .
 ├── public/
 │   └── index.html        # 作品集页面、留言墙与前端交互
+├── netlify/
+│   └── functions/
+│       └── api.mjs       # 线上 Netlify 函数与 Blobs 持久存储
 ├── src/
 │   └── app.js            # Express 应用、SQLite 表结构与 API
 ├── test/
-│   └── api.test.js       # 后端自动测试
+│   ├── api.test.js       # Express 后端自动测试
+│   └── netlify-handler.test.js
 ├── server.js             # 服务启动与优雅退出
+├── netlify.toml          # Netlify 发布与函数配置
 ├── render.yaml           # Render 部署配置
 ├── package.json
 └── .env.example
