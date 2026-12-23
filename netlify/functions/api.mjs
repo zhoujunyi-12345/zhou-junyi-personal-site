@@ -7,6 +7,7 @@ const LIMITS = {
   name: 24,
   message: 180,
   list: 12,
+  portfolioBytes: 512 * 1024,
 };
 
 function charLength(value) {
@@ -63,6 +64,13 @@ function visitorKeyFrom(request) {
     .update(`${visitorId}:${ip}`)
     .digest('hex');
   return { visitorId, key };
+}
+
+function portfolioVisitorKeyFrom(request) {
+  const cookies = parseCookies(request.headers.get('cookie') || '');
+  const visitorId = request.headers.get('x-visitor-id') || cookies.zj_visitor;
+  if (!/^[a-f0-9-]{36}$/i.test(visitorId || '')) return null;
+  return crypto.createHash('sha256').update(`portfolio:${visitorId}`).digest('hex');
 }
 
 function publicMessage(record) {
@@ -185,6 +193,44 @@ export function createHandler(store) {
       return json({ message, count }, 201);
     }
 
+    const portfolioMatch = route.match(/^\/(?:api\/)?portfolio\/(wardrobe|items)$/);
+    if (portfolioMatch) {
+      const project = portfolioMatch[1];
+      const visitorKey = portfolioVisitorKeyFrom(request);
+      if (!visitorKey) {
+        return json({ error: '缺少浏览器同步标识。' }, 400);
+      }
+      const storeKey = `portfolio:${project}:${visitorKey}`;
+
+      if (method === 'GET') {
+        const record = await store.get(storeKey, { type: 'json' });
+        return json({
+          data: record?.data ?? null,
+          updatedAt: record?.updatedAt ?? null,
+        });
+      }
+
+      if (method === 'PUT') {
+        let body;
+        try {
+          const raw = await request.text();
+          if (Buffer.byteLength(raw) > LIMITS.portfolioBytes) {
+            return json({ error: '作品集数据过大，无法同步。' }, 413);
+          }
+          body = JSON.parse(raw);
+        } catch (_error) {
+          return json({ error: '请求内容不是有效的 JSON。' }, 400);
+        }
+        if (!body || typeof body !== 'object' || body.data == null || typeof body.data !== 'object') {
+          return json({ error: '作品集数据格式不正确。' }, 400);
+        }
+
+        const updatedAt = new Date().toISOString();
+        await store.setJSON(storeKey, { data: body.data, updatedAt });
+        return json({ ok: true, updatedAt });
+      }
+    }
+
     return json({ error: '接口不存在。' }, 404);
   };
 }
@@ -197,7 +243,7 @@ export default async (request) => {
   const corsHeaders = origin === ALLOWED_ORIGIN
     ? {
         'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
-        'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+        'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type,X-Visitor-Id',
         'Access-Control-Max-Age': '86400',
         Vary: 'Origin',
