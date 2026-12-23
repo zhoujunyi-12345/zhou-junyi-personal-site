@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
+const ALLOWED_ORIGIN = 'https://zhoujunyi-12345.github.io';
+
 const LIMITS = {
   name: 24,
   message: 180,
@@ -47,7 +49,7 @@ function parseCookies(header = '') {
 
 function visitorKeyFrom(request) {
   const cookies = parseCookies(request.headers.get('cookie') || '');
-  let visitorId = cookies.zj_visitor;
+  let visitorId = request.headers.get('x-visitor-id') || cookies.zj_visitor;
   if (!/^[a-f0-9-]{36}$/i.test(visitorId || '')) {
     visitorId = crypto.randomUUID();
   }
@@ -191,7 +193,26 @@ let cachedHandler;
 
 export default async (request) => {
   cachedHandler ||= createHandler(getStore({ name: 'zhou-junyi-site', consistency: 'strong' }));
-  return cachedHandler(request);
+  const origin = request.headers.get('origin');
+  const corsHeaders = origin === ALLOWED_ORIGIN
+    ? {
+        'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+        'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type,X-Visitor-Id',
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+      }
+    : {};
+
+  if (origin === ALLOWED_ORIGIN && request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+
+  const response = await cachedHandler(request);
+  for (const [key, value] of Object.entries(corsHeaders)) {
+    response.headers.set(key, value);
+  }
+  return response;
 };
 
 export const config = {
