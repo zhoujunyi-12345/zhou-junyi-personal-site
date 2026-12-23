@@ -2,7 +2,8 @@
 
 这是课程提交用的完整个人网站项目：保留原有动态视觉作品集，并接入可实际工作的 Node.js 后端、持久数据存储和公开留言墙。
 
-- 公开提交网址：<https://zhou-junyi-personal-site.netlify.app>
+- 公开提交网址（GitHub Pages）：<https://zhoujunyi-12345.github.io/zhou-junyi-personal-site/>
+- 线上后端服务：<https://zhou-junyi-personal-site.netlify.app>
 - GitHub 仓库：<https://github.com/zhoujunyi-12345/zhou-junyi-personal-site>
 
 ## 在线功能
@@ -81,7 +82,7 @@ npm test
 
 ## 部署
 
-推荐使用 Netlify 托管。`netlify.toml` 已配置好静态目录和 Serverless Function：
+前端通过 GitHub Pages 发布，后端使用 Netlify Functions 和 Netlify Blobs。`docs/` 是 GitHub Pages 的发布目录，`public/` 是本地 Express 与 Netlify 使用的静态目录。GitHub Pages 页面会自动连接 Netlify 的公开 API，并已配置跨域和访客标识。`netlify.toml` 已配置好静态目录和 Serverless Function：
 
 - 发布目录：`public`
 - 函数目录：`netlify/functions`
@@ -98,6 +99,8 @@ npm test
 .
 ├── public/
 │   └── index.html        # 作品集页面、留言墙与前端交互
+├── docs/
+│   └── index.html        # GitHub Pages 发布副本
 ├── netlify/
 │   └── functions/
 │       └── api.mjs       # 线上 Netlify 函数与 Blobs 持久存储
